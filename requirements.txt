@@ -1,0 +1,8 @@
+
+mlflow
+pandas
+numpy
+scikit-learn==1.7.2
+pytest
+python-dotenv
+databricks-sdk
