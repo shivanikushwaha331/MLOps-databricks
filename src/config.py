@@ -1,4 +1,7 @@
 import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 RANDOM_STATE = 42
 TEST_SIZE = 0.2
@@ -11,5 +14,9 @@ MODEL_NAME = os.getenv(
     "mlflow.model_logging.telco_chrn_classification",
 )
 
-# Set this only after verifying the actual Databricks experiment path.
-EXPERIMENT_NAME = os.getenv("MLFLOW_EXPERIMENT_NAME")
+EXPERIMENT_NAME = os.getenv(
+    "MLFLOW_EXPERIMENT_NAME",
+    "/Users/shivanikushwaha0809@gmail.com/mlflow_learning/04. MLflow_Model_Registry",
+)
+
+TRACKING_URI = os.getenv("MLFLOW_TRACKING_URI", "databricks")

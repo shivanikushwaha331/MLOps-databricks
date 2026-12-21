@@ -9,3 +9,10 @@ venv/
 .DS_Store
 .vscode/
 !.env.exapmle
+# Local MLflow database
+mlflow.db
+mlflow.db-*
+
+# Local MLflow database
+mlflow.db
+mlflow.db-*

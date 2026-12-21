@@ -9,28 +9,23 @@ def log_model_run(
     X_train,
     metrics: dict,
     experiment_name: str,
+    tracking_uri: str = "databricks",
 ):
     """
-    Log model parameters, metrics, signature and artifact to MLflow.
-
-    This function does not register a model in Model Registry.
+    Log parameters, metrics and model artifact to MLflow.
+    Does not register the model in Unity Catalog.
     """
 
     if not experiment_name or not experiment_name.strip():
-        raise ValueError(
-            "A verified MLflow experiment name is required."
-        )
+        raise ValueError("A verified MLflow experiment name is required.")
 
+    mlflow.set_tracking_uri(tracking_uri)
     mlflow.set_experiment(experiment_name)
 
     predictions = model.predict(X_train)
+    signature = infer_signature(X_train, predictions)
 
-    signature = infer_signature(
-        X_train,
-        predictions,
-    )
-
-    with mlflow.start_run():
+    with mlflow.start_run(run_name="telco_churn_random_forest") as run:
 
         classifier = model.named_steps["classifier"]
 
@@ -43,5 +38,8 @@ def log_model_run(
             signature=signature,
             input_example=X_train.head(5),
         )
+
+        print("MLflow Run ID:", run.info.run_id)
+        print("MLflow Model URI:", model_info.model_uri)
 
         return model_info
