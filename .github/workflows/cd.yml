@@ -58,9 +58,7 @@ jobs:
                 "entity_version": "${MODEL_VERSION}",
                 "workload_size": "Small",
                 "workload_type": "CPU",
-                "scale_to_zero_enabled": true,
-                "min_provisioned_concurrency": 0,
-                "max_provisioned_concurrency": 4
+                "scale_to_zero_enabled": true
               }
             ],
             "traffic_config": {
