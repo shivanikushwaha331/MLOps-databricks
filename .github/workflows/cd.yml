@@ -15,10 +15,10 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-        DATABRICKS_AUTH_TYPE: oauth-m2m
-        DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
-        DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
-        DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }} }}
+      DATABRICKS_AUTH_TYPE: oauth-m2m
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
+      DATABRICKS_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
 
     steps:
       - name: Checkout repository
@@ -26,6 +26,20 @@ jobs:
 
       - name: Setup Databricks CLI
         uses: databricks/setup-cli@main
+
+      - name: Diagnose Databricks credentials
+        shell: bash
+        run: |
+          echo "HOST_PRESENT=$([[ -n "$DATABRICKS_HOST" ]] && echo yes || echo no)"
+          echo "CLIENT_ID_PRESENT=$([[ -n "$DATABRICKS_CLIENT_ID" ]] && echo yes || echo no)"
+          echo "CLIENT_SECRET_PRESENT=$([[ -n "$DATABRICKS_CLIENT_SECRET" ]] && echo yes || echo no)"
+          echo "CLIENT_SECRET_LENGTH=${#DATABRICKS_CLIENT_SECRET}"
+
+          if [[ "$DATABRICKS_CLIENT_ID" == "8be840d0-688c-48ad-8726-53af009e9725" ]]; then
+            echo "CLIENT_ID_MATCH=yes"
+          else
+            echo "CLIENT_ID_MATCH=no"
+          fi
 
       - name: Verify Databricks authentication
         run: |
