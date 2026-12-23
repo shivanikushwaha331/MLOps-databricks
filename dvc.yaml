@@ -1,0 +1,41 @@
+
+stages:
+
+  prepare:
+    cmd: python -m scripts.prepare
+    deps:
+      - data/raw/telco_customer_churn.csv
+      - scripts/prepare.py
+      - src/data_ingestion.py
+      - src/preprocessing.py
+      - src/data_validation.py
+      - src/data_split.py
+    params:
+      - prepare.test_size
+      - prepare.random_state
+    outs:
+      - data/processed/prepared_data.pkl
+
+  train:
+    cmd: python -m scripts.train
+    deps:
+      - data/processed/prepared_data.pkl
+      - scripts/train.py
+      - src/model_training.py
+    params:
+      - train.n_estimators
+      - train.max_depth
+      - train.random_state
+      - train.class_weight
+    outs:
+      - models/model.pkl
+
+  evaluate:
+    cmd: python -m scripts.evaluate
+    deps:
+      - data/processed/prepared_data.pkl
+      - models/model.pkl
+      - scripts/evaluate.py
+      - src/model_evaluation.py
+    metrics:
+      - metrics.json

@@ -16,3 +16,4 @@ mlflow.db-*
 # Local MLflow database
 mlflow.db
 mlflow.db-*
+/metrics.json

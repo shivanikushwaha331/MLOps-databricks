@@ -1,0 +1,88 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python -m scripts.prepare
+    deps:
+    - path: data/raw/telco_customer_churn.csv
+      hash: md5
+      md5: 7f07de26b054de4c36eed95a1277fe21
+      size: 978285
+    - path: scripts/prepare.py
+      hash: md5
+      md5: 50ef16bc9405640de8b46aa712b5dbb4
+      size: 850
+    - path: src/data_ingestion.py
+      hash: md5
+      md5: 87ff4de2ac890345d30384e36baac76f
+      size: 1487
+    - path: src/data_split.py
+      hash: md5
+      md5: c6c8d928e206ab140ebe0e3674d357ec
+      size: 408
+    - path: src/data_validation.py
+      hash: md5
+      md5: 78dac32afa44fb74f14ff84f5af3dc79
+      size: 858
+    - path: src/preprocessing.py
+      hash: md5
+      md5: 2ac949a93963cb945a172e66ef18feae
+      size: 1016
+    params:
+      params.yaml:
+        prepare.random_state: 42
+        prepare.test_size: 0.2
+    outs:
+    - path: data/processed/prepared_data.pkl
+      hash: md5
+      md5: b508b439d4dfd9ca3c991fe85e330ff0
+      size: 2002754
+  train:
+    cmd: python -m scripts.train
+    deps:
+    - path: data/processed/prepared_data.pkl
+      hash: md5
+      md5: b508b439d4dfd9ca3c991fe85e330ff0
+      size: 2002754
+    - path: scripts/train.py
+      hash: md5
+      md5: 3e8b5d353ef3a2f00624c067c676b7e4
+      size: 468
+    - path: src/model_training.py
+      hash: md5
+      md5: 1effc6aaa7fbb60ac112abda8af82ca6
+      size: 1804
+    params:
+      params.yaml:
+        train.class_weight: balanced
+        train.max_depth: 8
+        train.n_estimators: 100
+        train.random_state: 42
+    outs:
+    - path: models/model.pkl
+      hash: md5
+      md5: 6a4ffdac0cb1326507c3475c13e9f54d
+      size: 2815819
+  evaluate:
+    cmd: python -m scripts.evaluate
+    deps:
+    - path: data/processed/prepared_data.pkl
+      hash: md5
+      md5: b508b439d4dfd9ca3c991fe85e330ff0
+      size: 2002754
+    - path: models/model.pkl
+      hash: md5
+      md5: 6a4ffdac0cb1326507c3475c13e9f54d
+      size: 2815819
+    - path: scripts/evaluate.py
+      hash: md5
+      md5: 07054b512ca4eddfa482d48e00a1bf8f
+      size: 473
+    - path: src/model_evaluation.py
+      hash: md5
+      md5: cb98e817cd9f3819ff579917bf21acdc
+      size: 583
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: 09a10469bfc8de9cc9e76da447cf51f2
+      size: 149

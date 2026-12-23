@@ -1,4 +1,5 @@
 import pandas as pd
+import yaml
 
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import RandomForestClassifier
@@ -6,24 +7,24 @@ from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-
 def build_model_pipeline(X_train: pd.DataFrame) -> Pipeline:
-    """
-    Build the preprocessing and Random Forest classification pipeline.
-    """
+    with open("params.yaml","r") as file:
+        params = yaml.safe_load(file)
 
-    numeric_features = X_train.select_dtypes(
-        include=["int64", "float64"]
+    train_params = params["train"]
+
+    numeric_features= X_train.select_dtypes(
+        include = ["int64", "float64"]
     ).columns.tolist()
 
     categorical_features = X_train.select_dtypes(
-        include=["object", "category", "bool"]
+        include=["object","category","bool"]
     ).columns.tolist()
 
     numeric_pipeline = Pipeline(
         steps=[
-            ("imputer", SimpleImputer(strategy="median")),
-            ("scaler", StandardScaler()),
+            ("imputer",SimpleImputer(strategy="median")),
+            ("scaler",StandardScaler()),
         ]
     )
 
@@ -47,10 +48,10 @@ def build_model_pipeline(X_train: pd.DataFrame) -> Pipeline:
             (
                 "classifier",
                 RandomForestClassifier(
-                    n_estimators=100,
-                    max_depth=8,
-                    random_state=42,
-                    class_weight="balanced",
+                    n_estimators=train_params["n_estimators"],
+                    max_depth=train_params["max_depth"],
+                    random_state=train_params["random_state"],
+                    class_weight=train_params["class_weight"],
                 ),
             ),
         ]
