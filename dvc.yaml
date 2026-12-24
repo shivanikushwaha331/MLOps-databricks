@@ -38,4 +38,5 @@ stages:
       - scripts/evaluate.py
       - src/model_evaluation.py
     metrics:
-      - metrics.json
+      - metrics.json:
+          cache: false 
