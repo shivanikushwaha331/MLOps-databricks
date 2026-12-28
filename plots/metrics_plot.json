@@ -1,0 +1,20 @@
+{
+  "metrics": [
+    {
+      "metric": "Accuracy",
+      "value": 0.7608232789212207
+    },
+    {
+      "metric": "Precision",
+      "value": 0.5344506517690876
+    },
+    {
+      "metric": "Recall",
+      "value": 0.767379679144385
+    },
+    {
+      "metric": "F1-score",
+      "value": 0.6300768386388584
+    }
+  ]
+}
