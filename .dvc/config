@@ -2,4 +2,3 @@
     remote = storage
 ['remote "storage"']
     url = s3://mlops-telco-churn-dvc-331/dvc-storage
-    profile = dvc-telco
