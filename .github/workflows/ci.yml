@@ -26,6 +26,16 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run tests
+      - name: Verify DVC Installation
+        run: |
+          dvc version
+          dvc doctor
+
+      - name: Verify DVC Pipeline
+        run: |
+          dvc dag
+          dvc status
+
+      - name: Run Tests
         run: |
           python -m pytest tests/ -v
